@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title id="page-title">NARBON LA PIAZZA– Odmeny & Zľavy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #3e2307;
+  --surface:  #171310;
+  --surface2: #201C18;
+  --border:   rgba(255,255,255,0.08);
+  --red:      #E82B0A;
+  --orange:   #FF6B1A;
+  --yellow:   #FFBB00;
+  --cream:    #ba533a;
+  --muted:    #7A6E60;
+  --success:  #22C55E;
+  --radius:   20px;
+  --ff-head:  'Bebas Neue', cursive;
+  --ff-cond:  'Barlow Condensed', sans-serif;
+  --ff-body:  'Barlow', sans-serif;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── BG TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(232,43,10,0.18), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 90%,  rgba(255,187,0,0.07), transparent 60%);
+  pointer-events: none;
+}
+
+/* checkerboard subtle */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 12px);
+  pointer-events: none;
+}
+
+.page {
+  position: relative; z-index: 1;
+  max-width: 430px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+/* ═══════════════════════════════════════
+   HERO HEADER
+═══════════════════════════════════════ */
+.hero {
+  padding: 0 0 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.05s forwards;
+}
+
+.hero-stripe {
+  background: var(--red);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-stripe-logo {
+  font-family: var(--ff-head);
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: white;
+}
+.hero-stripe-badge {
+  font-family: var(--ff-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.hero-main {
+  padding: 28px 24px 24px;
+  background: linear-gradient(180deg, rgba(232,43,10,0.08) 0%, transparent 100%);
+}
+.hero-emoji { font-size: 52px; margin-bottom: 8px; display: block;
+  animation: bounce 2s ease-in-out 1s infinite; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.hero-title {
+  font-family: var(--ff-head);
+  font-size: 48px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: white;
+  margin-bottom: 6px;
+}
+.hero-title span { color: var(--yellow); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+/* ═══════════════════════════════════════
+   TAB NAV
+═══════════════════════════════════════ */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 16px 16px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 2px;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.15s forwards;
+}
+.tab-btn {
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--ff-cond);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.tab-btn .tab-icon { font-size: 18px; }
+.tab-btn.active {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 4px 14px rgba(232,43,10,0.4);
+}
+.tab-btn:not(.active):hover { color: var(--cream); }
+
+/* ═══════════════════════════════════════
+   TAB CONTENT
+═══════════════════════════════════════ */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ═══════════════════════════════════════
+   TAB 1: VERNOSTNÝ PROGRAM
+═══════════════════════════════════════ */
+.loyalty-wrap {
+  padding: 16px;
+  opacity: 0;
+  animation: fadeUp 0.4s ease 0.25s forwards;
+}
+
+/* Stamp card */
+.stamp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.stamp-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow));
+}
+
+.stamp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.stamp-title {
+  font-family: var(--ff-head);
+  font-size: 26px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.stamp-title span { color: var(--yellow); }
+.stamp-progress-text {
+  text-align: right;
+}
+.stamp-progress-text .big {
+  font-family: var(--ff-head);
+  font-size: 32px;
+  color: var(--yellow);
+  line-height: 1;
+}
+.stamp-progress-text .small {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  font-family: var(--ff-cond);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Stamps grid */
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.stamp {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.stamp.earned {
+  border-color: var(--yellow);
+  background: rgba(255,187,0,0.12);
+  box-shadow: 0 0 14px rgba(255,187,0,0.2);
+}
+.stamp.empty {
+  border-color: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  font-size: 16px;
+  color: rgba(255,255,255,0.1);
+}
+.stamp.reward {
+  border-color: var(--red);
+  background: rgba(232,43,10,0.1);
+}
+.stamp.reward.earned {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 0 20px rgba(232,43,10,0.5);
+  animation: pulse-reward 1.5s ease infinite;
+}
+@keyframes pulse-reward {
+  0%,100% { box-shadow: 0 0 20px rgba(232,43,10,0.5); }
+  50%      { box-shadow: 0 0 30px rgba(232,43,10,0.8), 0 0 0 4px rgba(232,43,10,0.2); }
+}
+
+.stamp-reward-info {
+  background: rgba(255,187,0,0.08);
+  border: 1px solid rgba(255,187,0,0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: rgba(255,187,0,0.9);
+  font-family: var(--ff-cond);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Phone input for loyalty */
+.loyalty-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.loyalty-form h3 {
+  font-family: var(--ff-cond);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+.phone-input {
+  flex: 1;
+  padding: 13px 14px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--ff-cond);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.phone-input::placeholder { color: var(--muted); }
+.phone-input:focus { border-color: var(--orange); }
+
+.action-btn {
+  padding: 13px 16px;
+  background: var(--red);
+  color: white;
+  font-family: var(--ff-head);
+  font-size: 14px;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  box-shadow: 0 4px 14px rgba(232,43,10,0.35);
+}
+.action-btn:active { transform: scale(0.97); }
+.action-btn:disabled { opacity: 0.5; pointer-events: none; }
+
+.loyalty-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: var(--ff-cond);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: none;
+}
+.loyalty-result.success {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.25);
+  color: var(--success);
+}
+.loyalty-result.error {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(232,43,10,0.1);
+  border: 1px solid rgba(232,43,10,0.25);
+  color: var(--orange);
+}
+
+/* Levels */
+.levels-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.levels-card h3 {
+  font-family: var(--ff-head);
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.level-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.level-item:last-child { border-bottom: none; }
+.level-num {
+  width: 36px; height: 36px;
+  background: var(--surface2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-head);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.level-num.gold { background: rgba(255,187,0,0.15); color: var(--yellow); }
+.level-num.red  { background: rgba(232,43,10,0.15);  color: var(--red); }
+.level-info { flex: 1; }
+.level-name {
+  font-family: var(--ff-cond);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.level-desc {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 1px;
+}
+.level-badge {
+  font-family: var(--ff-cond);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,187,0,0.1);
+  color: var(--yellow);
+  border: 1px solid rgba(255,187,0,0.2);
+}
+
+/* ═══════════════════════════════════════
+   TAB 2: VOUCHER
+═══════════════════════════════════════ */
+.voucher-wrap {
+  padding: 16px;
+  opacity: 0;
+  animation: fadeUp 0.4s ease 0.1s forwards;
+}
+
+.voucher-hero-card {
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A0E08 0%, #140C08 100%);
+  border: 1px solid rgba(255,107,26,0.25);
+}
+.voucher-hero-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,187,0,0.1), transparent 70%);
+}
+
+.v-eyebrow {
+  font-family: var(--ff-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+.v-amount {
+  font-family: var(--ff-head);
+  font-size: 88px;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--yellow);
+  text-shadow: 0 0 40px rgba(255,187,0,0.25);
+  margin-bottom: 4px;
+}
+.v-desc {
+  font-size: 15px;
+  color: rgba(245,237,216,0.6);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+.v-desc strong { color: var(--cream); font-weight: 500; }
+
+/* Torn edge divider */
+.torn-edge {
+  position: relative;
+  height: 20px;
+  margin: 0 -22px 16px;
+  overflow: hidden;
+}
+.torn-edge::before {
+  content: '';
+  position: absolute; top: 50%;
+  left: 0; right: 0;
+  border-top: 1.5px dashed rgba(255,107,26,0.3);
+}
+.torn-hole-left, .torn-hole-right {
+  position: absolute; top: 50%;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateY(-50%);
+  border: 1px solid rgba(255,107,26,0.2);
+}
+.torn-hole-left  { left: -10px; }
+.torn-hole-right { right: -10px; }
+
+.v-code-row {
+  display: flex; gap: 8px; align-items: center;
+}
+.v-code {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--cream);
+  text-align: center;
+}
+.v-copy {
+  padding: 12px 14px;
+  background: rgba(255,187,0,0.12);
+  border: 1px solid rgba(255,187,0,0.25);
+  color: var(--yellow);
+  border-radius: 10px;
+  font-family: var(--ff-cond);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.v-copy.copied { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.3); color: var(--success); }
+.v-copy:active { transform: scale(0.96); }
+
+/* Limit bar */
+.v-limit-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.v-limit-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.v-limit-label {
+  font-family: var(--ff-cond);
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--muted);
+}
+.v-limit-count {
+  font-family: var(--ff-head);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+.v-limit-count em { color: var(--red); font-style: normal; }
+.v-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  height: 6px;
+  overflow: hidden;
+}
+.v-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--red), var(--orange));
+  box-shadow: 0 0 10px rgba(255,107,26,0.4);
+  transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.v-urgency {
+  margin-top: 8px;
+  font-family: var(--ff-cond);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange);
+  letter-spacing: 0.3px;
+}
+
+/* Conditions */
+.v-conditions {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.v-conditions h3 {
+  font-family: var(--ff-cond);
+  font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.cond-list { display: flex; flex-direction: column; gap: 8px; }
+.cond-item {
+  display: flex; gap: 10px;
+  font-size: 13px; color: rgba(245,237,216,0.65);
+  font-weight: 300; line-height: 1.5;
+  align-items: flex-start;
+}
+.cond-dot {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; flex-shrink: 0; margin-top: 1px;
+}
+.cond-dot.ok  { background: rgba(34,197,94,0.15); color: var(--success); }
+.cond-dot.no  { background: rgba(232,43,10,0.15); color: var(--red); }
+
+/* Big CTA */
+.v-cta {
+  width: 100%;
+  padding: 18px;
+  background: var(--red);
+  color: white;
+  font-family: var(--ff-head);
+  font-size: 20px;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.15s;
+  box-shadow: 0 8px 28px rgba(232,43,10,0.4);
+}
+.v-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+}
+.v-cta:active { transform: scale(0.99); box-shadow: 0 4px 14px rgba(232,43,10,0.3); }
+.v-cta.done { background: var(--success); box-shadow: 0 8px 28px rgba(34,197,94,0.3); }
+
+/* ═══════════════════════════════════════
+   TAB 3: DENNÁ AKCIA
+═══════════════════════════════════════ */
+.daily-wrap {
+  padding: 16px;
+  opacity: 0;
+  animation: fadeUp 0.4s ease 0.1s forwards;
+}
+
+.day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,187,0,0.12);
+  border: 1px solid rgba(255,187,0,0.25);
+  color: var(--yellow);
+  font-family: var(--ff-cond);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.daily-main-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.daily-img-placeholder {
+  height: 160px;
+  background: linear-gradient(135deg, #2A1A0A, #1A0E08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.daily-img-placeholder::after {
+  content: 'DNES';
+  position: absolute;
+  top: 12px; right: -20px;
+  background: var(--red);
+  color: white;
+  font-family: var(--ff-head);
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 4px 28px;
+  transform: rotate(25deg);
+  box-shadow: 0 2px 10px rgba(232,43,10,0.5);
+}
+
+.daily-content { padding: 20px; }
+.daily-name {
+  font-family: var(--ff-head);
+  font-size: 32px;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.daily-desc {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.price-original {
+  font-family: var(--ff-head);
+  font-size: 22px;
+  color: var(--muted);
+  text-decoration: line-through;
+  letter-spacing: 0.5px;
+}
+.price-new {
+  font-family: var(--ff-head);
+  font-size: 40px;
+  color: var(--yellow);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.price-saving {
+  background: var(--red);
+  color: white;
+  font-family: var(--ff-cond);
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* Countdown */
+.countdown-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.countdown-unit {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 4px 8px;
+  text-align: center;
+}
+.countdown-num {
+  font-family: var(--ff-head);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--orange);
+  letter-spacing: 1px;
+}
+.countdown-label {
+  font-family: var(--ff-cond);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.daily-cta {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  color: white;
+  font-family: var(--ff-head);
+  font-size: 18px;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 6px 20px rgba(232,43,10,0.35);
+}
+.daily-cta:active { transform: scale(0.99); }
+
+/* More specials */
+.upcoming-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.upcoming-list h3 {
+  font-family: var(--ff-head);
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.upcoming-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.upcoming-item:last-child { border-bottom: none; }
+.upcoming-emoji { font-size: 28px; flex-shrink: 0; }
+.upcoming-info { flex: 1; }
+.upcoming-name {
+  font-family: var(--ff-cond);
+  font-size: 15px; font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.upcoming-day {
+  font-size: 12px; color: var(--muted);
+  font-weight: 300; margin-top: 1px;
+}
+.upcoming-price {
+  font-family: var(--ff-head);
+  font-size: 18px;
+  color: var(--yellow);
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════
+   SUCCESS OVERLAY
+═══════════════════════════════════════ */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(14,11,8,0.85);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.overlay-card {
+  background: var(--surface);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 28px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 300px; width: 88%;
+  transform: scale(0.88);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.overlay.show .overlay-card { transform: scale(1); }
+.overlay-icon {
+  font-size: 56px; margin-bottom: 16px; display: block;
+  animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+}
+@keyframes pop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+.overlay-title {
+  font-family: var(--ff-head);
+  font-size: 28px; letter-spacing: 1px;
+  color: var(--success);
+  margin-bottom: 8px;
+}
+.overlay-text {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6; font-weight: 300;
+  margin-bottom: 22px;
+}
+.overlay-close {
+  padding: 13px 28px;
+  background: var(--success);
+  color: var(--bg);
+  font-family: var(--ff-head);
+  font-size: 16px; letter-spacing: 1px;
+  border: none; border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.overlay-close:active { transform: scale(0.97); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 11px; color: var(--muted);
+  font-family: var(--ff-cond);
+  letter-spacing: 0.5px;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.5s forwards;
+}
+.footer a { color: var(--orange); text-decoration: none; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     ⚙️  CONFIG – ZMEŇ TIETO HODNOTY
+══════════════════════════════════════════ -->
+<script>
+const CONFIG = {
+  // ── REŠTAURÁCIA ──────────────────────────
+  name:        "BurgerBros",
+  emoji:       "🍔",
+  tagline:     "Najlepší burger v meste",
+  city:        "Bratislava",
+  tableNum:    "7",           // číslo stola z QR kódu
+
+  // ── QR TRACKING ──────────────────────────
+  qrId:           "QR001",
+  restId:         "R001",
+  trackingWebhook: "YOUR_GOOGLE_APPS_SCRIPT_URL",  // ← sem vlož tvoj Apps Script URL
+
+  // ── VERNOSTNÝ PROGRAM ────────────────────
+  stampsNeeded:   10,          // koľko pečiatok na odmenu
+  stampReward:    "Burger ZADARMO",
+  stampEmoji:     "🍔",
+
+  // ── VOUCHER ──────────────────────────────
+  voucherDiscount: "-15%",
+  voucherDesc:    "na celú objednávku",
+  voucherMinSpend: 12,
+  voucherLimit:    100,
+  voucherUsed:     67,
+  voucherExpiry:   "31.03.2026",
+
+  // ── DENNÁ AKCIA ──────────────────────────
+  dailyName:    "Double Smash Burger",
+  dailyEmoji:   "🔥",
+  dailyDesc:    "Dvojitá hovädzina, cheddar, karamelizovaná cibuľa, chipotle mayo, brioche.",
+  dailyOrigPrice: "8.90 €",
+  dailyNewPrice:  "5.90 €",
+  dailySaving:    "ušetríš 3€",
+
+  // Nadchádzajúce akcie (max 4)
+  upcoming: [
+    { day:"Utorok",  name:"Crispy Chicken",    emoji:"🍗", price:"4.90 €" },
+    { day:"Streda",  name:"Veggie Wrap",        emoji:"🌯", price:"4.50 €" },
+    { day:"Štvrtok", name:"Fish & Chips",       emoji:"🐟", price:"5.50 €" },
+    { day:"Piatok",  name:"BBQ Ribburger",      emoji:"🥩", price:"6.90 €" },
+  ]
+};
+</script>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-stripe">
+      <div class="hero-stripe-logo" id="h-logo">NARBON</div>
+      <div class="hero-stripe-badge">STÔL <span id="h-table">7</span></div>
+    </div>
+    <div class="hero-main">
+      <span class="hero-emoji" id="h-emoji">🍔</span>
+      <div class="hero-title">BT,<br><span id="h-name">PIAZZA</span>FAN!</div>
+      <div class="hero-sub" id="h-sub">Bratislava · Skenoval si náš QR kód</div>
+    </div>
+  </div>
+
+  <!-- ── TABS ── -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('loyalty',this)">
+      <span class="tab-icon">⭐</span>ODMENY
+    </button>
+    <button class="tab-btn" onclick="switchTab('voucher',this)">
+      <span class="tab-icon">🎟️</span>VOUCHER
+    </button>
+    <button class="tab-btn" onclick="switchTab('daily',this)">
+      <span class="tab-icon">🔥</span>DNES
+    </button>
+  </div>
+
+  <!-- ════════════════════
+       TAB: VERNOSTNÝ
+  ════════════════════ -->
+  <div id="tab-loyalty" class="tab-panel active">
+    <div class="loyalty-wrap">
+
+      <div class="stamp-card">
+        <div class="stamp-header">
+          <div>
+            <div class="stamp-title">TVOJE<br><span>ODMENY</span></div>
+          </div>
+          <div class="stamp-progress-text">
+            <div class="big" id="stamp-count">3</div>
+            <span class="small">Z 10 PEČIATOK</span>
+          </div>
+        </div>
+        <div class="stamps-grid" id="stamps-grid">
+          <!-- generuje JS -->
+        </div>
+        <div class="stamp-reward-info">
+          🏆 &nbsp;Za 10 pečiatok: <strong id="stamp-reward-txt">&nbsp;Burger ZADARMO</strong>
+        </div>
+      </div>
+
+      <div class="loyalty-form">
+        <h3>📲 Zadaj tel. číslo → získaj pečiatku</h3>
+        <div class="input-row">
+          <input type="tel" class="phone-input" id="phone-input"
+            placeholder="+421 9XX XXX XXX" maxlength="16">
+          <button class="action-btn" onclick="addStamp()">PEČIATKA</button>
+        </div>
+        <div class="loyalty-result" id="loyalty-result"></div>
+      </div>
+
+      <div class="levels-card">
+        <h3>AKO TO FUNGUJE</h3>
+        <div class="level-item">
+          <div class="level-num">1</div>
+          <div class="level-info">
+            <div class="level-name">Naskenuj QR kód</div>
+            <div class="level-desc">Každý stôl má vlastný QR kód</div>
+          </div>
+        </div>
+        <div class="level-item">
+          <div class="level-num">2</div>
+          <div class="level-info">
+            <div class="level-name">Zadaj tel. číslo</div>
+            <div class="level-desc">Tvoje pečiatky sú uložené pri čísle</div>
+          </div>
+        </div>
+        <div class="level-item">
+          <div class="level-num gold">10</div>
+          <div class="level-info">
+            <div class="level-name" id="level-reward-name">Burger zadarmo!</div>
+            <div class="level-desc">Po 10 návštevách → odmena na účet</div>
+          </div>
+          <div class="level-badge">ZADARMO</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════
+       TAB: VOUCHER
+  ════════════════════ -->
+  <div id="tab-voucher" class="tab-panel">
+    <div class="voucher-wrap">
+
+      <div class="voucher-hero-card">
+        <div class="v-eyebrow">🎟️ &nbsp;EXKLUZÍVNY QR VOUCHER</div>
+        <div class="v-amount" id="v-amount">-15%</div>
+        <div class="v-desc" id="v-desc">na celú objednávku · min. <strong id="v-min">12 €</strong></div>
+        <div class="torn-edge">
+          <div class="torn-hole-left"></div>
+          <div class="torn-hole-right"></div>
+        </div>
+        <div class="v-code-row">
+          <div class="v-code" id="v-code">BB-XXXX</div>
+          <button class="v-copy" id="v-copy-btn" onclick="copyVoucher(this)">Kopírovať</button>
+        </div>
+      </div>
+
+      <div class="v-limit-bar">
+        <div class="v-limit-top">
+          <div class="v-limit-label">⏳ Zostatok</div>
+          <div class="v-limit-count">
+            <em id="v-remaining">33</em> / <span id="v-total">100</span> zostáva
+          </div>
+        </div>
+        <div class="v-track">
+          <div class="v-fill" id="v-fill" style="width:0%"></div>
+        </div>
+        <div class="v-urgency" id="v-urgency">🔥 Len 33 voucherov zostáva dnes!</div>
+      </div>
+
+      <div class="v-conditions">
+        <h3>Podmienky</h3>
+        <div class="cond-list">
+          <div class="cond-item">
+            <div class="cond-dot ok">✓</div>
+            <span>Platí pri objednávke nad <strong id="cond-min">12 €</strong></span>
+          </div>
+          <div class="cond-item">
+            <div class="cond-dot ok">✓</div>
+            <span>Ukáž kód obsluhe pred platbou</span>
+          </div>
+          <div class="cond-item">
+            <div class="cond-dot ok">✓</div>
+            <span>Platnosť do <strong id="v-expiry">31.03.2026</strong></span>
+          </div>
+          <div class="cond-item">
+            <div class="cond-dot no">✗</div>
+            <span>Nespojiteľné s inými akciami</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="v-cta" id="v-cta" onclick="redeemVoucher()">
+        UPLATNIŤ VOUCHER
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════
+       TAB: DENNÁ AKCIA
+  ════════════════════ -->
+  <div id="tab-daily" class="tab-panel">
+    <div class="daily-wrap">
+
+      <div class="day-badge">
+        📅 &nbsp;<span id="today-day">PONDELOK</span> · ŠPECIÁLNA PONUKA
+      </div>
+
+      <div class="daily-main-card">
+        <div class="daily-img-placeholder" id="daily-emoji-big">🔥</div>
+        <div class="daily-content">
+          <div class="daily-name" id="d-name">Double Smash Burger</div>
+          <div class="daily-desc" id="d-desc">Dvojitá hovädzina, cheddar, karamelizovaná cibuľa, chipotle mayo, brioche.</div>
+
+          <div class="price-row">
+            <div class="price-original" id="d-orig">8.90 €</div>
+            <div class="price-new" id="d-new">5.90 €</div>
+            <div class="price-saving" id="d-saving">ušetríš 3€</div>
+          </div>
+
+          <!-- Countdown to midnight -->
+          <div class="countdown-row">
+            <div class="countdown-unit">
+              <div class="countdown-num" id="cd-h">--</div>
+              <div class="countdown-label">Hodín</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-num" id="cd-m">--</div>
+              <div class="countdown-label">Minút</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-num" id="cd-s">--</div>
+              <div class="countdown-label">Sekúnd</div>
+            </div>
+            <div class="countdown-unit" style="border-color:rgba(232,43,10,0.3);">
+              <div class="countdown-num" style="color:var(--red);">DNES</div>
+              <div class="countdown-label">Platí</div>
+            </div>
+          </div>
+
+          <button class="daily-cta" onclick="claimDaily()">
+            CHCEM TÚTO PONUKU →
+          </button>
+        </div>
+      </div>
+
+      <div class="upcoming-list">
+        <h3>TENTO TÝŽDEŇ</h3>
+        <div id="upcoming-list"><!-- JS --></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Powered by <a href="#">QR BOOST</a> · Smart QR pre reštaurácie
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <span class="overlay-icon" id="ov-icon">🎉</span>
+    <div class="overlay-title" id="ov-title">Hotovo!</div>
+    <div class="overlay-text"  id="ov-text">Tvoj voucher je aktivovaný.</div>
+    <button class="overlay-close" onclick="closeOverlay()">Super, ďakujem!</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+function init() {
+  // Hero
+  document.getElementById('h-logo').textContent  = CONFIG.name;
+  document.getElementById('h-table').textContent = CONFIG.tableNum;
+  document.getElementById('h-emoji').textContent = CONFIG.emoji;
+  document.getElementById('h-name').textContent  = CONFIG.name.toUpperCase().replace(' ','');
+  document.getElementById('h-sub').textContent   = CONFIG.city + ' · Skenoval si náš QR kód';
+  document.title = CONFIG.name + ' – Odmeny & Zľavy';
+
+  // Loyalty
+  buildStamps(3); // 3 = demo pečiatky
+  document.getElementById('stamp-reward-txt').textContent = CONFIG.stampReward;
+  document.getElementById('level-reward-name').textContent = CONFIG.stampReward + '!';
+
+  // Voucher
+  const code = genCode();
+  document.getElementById('v-code').textContent    = code;
+  window._vCode = code;
+  document.getElementById('v-amount').textContent  = CONFIG.voucherDiscount;
+  document.getElementById('v-min').textContent     = CONFIG.voucherMinSpend + ' €';
+  document.getElementById('v-expiry').textContent  = CONFIG.voucherExpiry;
+  document.getElementById('cond-min').textContent  = CONFIG.voucherMinSpend + ' €';
+
+  const rem = Math.max(CONFIG.voucherLimit - CONFIG.voucherUsed, 0);
+  document.getElementById('v-remaining').textContent = rem;
+  document.getElementById('v-total').textContent     = CONFIG.voucherLimit;
+  document.getElementById('v-urgency').textContent   = '🔥 Len ' + rem + ' voucherov zostáva dnes!';
+  setTimeout(() => {
+    document.getElementById('v-fill').style.width =
+      Math.min(CONFIG.voucherUsed / CONFIG.voucherLimit * 100, 100) + '%';
+  }, 600);
+
+  // Daily
+  document.getElementById('daily-emoji-big').textContent = CONFIG.dailyEmoji;
+  document.getElementById('d-name').textContent   = CONFIG.dailyName;
+  document.getElementById('d-desc').textContent   = CONFIG.dailyDesc;
+  document.getElementById('d-orig').textContent   = CONFIG.dailyOrigPrice;
+  document.getElementById('d-new').textContent    = CONFIG.dailyNewPrice;
+  document.getElementById('d-saving').textContent = CONFIG.dailySaving;
+
+  const days = ['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
+  document.getElementById('today-day').textContent = days[new Date().getDay()].toUpperCase();
+
+  buildUpcoming();
+  startCountdown();
+
+  // Track scan
+  track('scan');
+}
+
+// ── STAMPS ────────────────────────────────────────
+function buildStamps(earned) {
+  const grid = document.getElementById('stamps-grid');
+  grid.innerHTML = '';
+  document.getElementById('stamp-count').textContent = earned;
+  for (let i = 0; i < CONFIG.stampsNeeded; i++) {
+    const div = document.createElement('div');
+    if (i === CONFIG.stampsNeeded - 1) {
+      div.className = 'stamp reward' + (earned >= CONFIG.stampsNeeded ? ' earned' : '');
+      div.textContent = '🏆';
+    } else if (i < earned) {
+      div.className = 'stamp earned';
+      div.textContent = CONFIG.stampEmoji;
+    } else {
+      div.className = 'stamp empty';
+      div.textContent = '○';
+    }
+    grid.appendChild(div);
+  }
+}
+
+function addStamp() {
+  const phone = document.getElementById('phone-input').value.trim();
+  const res   = document.getElementById('loyalty-result');
+  if (phone.length < 9) {
+    res.className = 'loyalty-result error';
+    res.innerHTML = '⚠️ Zadaj platné telefónne číslo';
+    res.style.display = 'flex';
+    return;
+  }
+  track('stamp', { phone: phone.slice(-4) }); // len posledné 4 cifry z GDPR dôvodov
+  // Demo: pridaj pečiatku
+  const cur = parseInt(document.getElementById('stamp-count').textContent);
+  const next = Math.min(cur + 1, CONFIG.stampsNeeded);
+  buildStamps(next);
+  res.className = 'loyalty-result success';
+  res.innerHTML = '✓ Pečiatka pridaná! Máš ' + next + '/' + CONFIG.stampsNeeded;
+  res.style.display = 'flex';
+  document.getElementById('phone-input').value = '';
+  if (next >= CONFIG.stampsNeeded) {
+    setTimeout(() => showOverlay('🏆','ODMENA ODOMKNUTÁ!', CONFIG.stampReward + ' čaká na teba! Ukáž obsluhe túto obrazovku.'), 500);
+  }
+}
+
+// ── VOUCHER ───────────────────────────────────────
+function genCode() {
+  const p = CONFIG.name.slice(0,2).toUpperCase();
+  const r = Math.random().toString(36).substring(2,6).toUpperCase();
+  return p + '-' + r;
+}
+
+function copyVoucher(btn) {
+  const code = document.getElementById('v-code').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(code);
+  btn.textContent = '✓ Skopírované';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Kopírovať'; btn.classList.remove('copied'); }, 2000);
+}
+
+function redeemVoucher() {
+  const btn = document.getElementById('v-cta');
+  btn.textContent = 'Zaznamenávam…';
+  btn.disabled = true;
+  track('redeem', {}, () => {
+    btn.textContent = '✓ UPLATNENÉ';
+    btn.classList.add('done');
+    showOverlay('🎟️','VOUCHER AKTÍVNY!',
+      'Kód <strong>' + window._vCode + '</strong><br>ukáž obsluhe pri platbe.<br>Zľava ' + CONFIG.voucherDiscount + ' bude odpočítaná.');
+  });
+}
+
+// ── DAILY ─────────────────────────────────────────
+function buildUpcoming() {
+  const ul = document.getElementById('upcoming-list');
+  ul.innerHTML = CONFIG.upcoming.map(item => `
+    <div class="upcoming-item">
+      <div class="upcoming-emoji">${item.emoji}</div>
+      <div class="upcoming-info">
+        <div class="upcoming-name">${item.name}</div>
+        <div class="upcoming-day">${item.day}</div>
+      </div>
+      <div class="upcoming-price">${item.price}</div>
+    </div>
+  `).join('');
+}
+
+function claimDaily() {
+  track('daily_claim');
+  showOverlay('🔥','PONUKA REZERVOVANÁ!',
+    CONFIG.dailyName + '<br>za ' + CONFIG.dailyNewPrice + '<br><br>Ukáž obsluhe pri objednávke.');
+}
+
+// ── COUNTDOWN ─────────────────────────────────────
+function startCountdown() {
+  function update() {
+    const now = new Date();
+    const midnight = new Date(now); midnight.setHours(23,59,59,999);
+    const diff = midnight - now;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+// ── TABS ──────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  // re-trigger animation
+  const panel = document.getElementById('tab-' + name).querySelector('[class$="-wrap"]');
+  if (panel) { panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = ''; }
+}
+
+// ── OVERLAY ───────────────────────────────────────
+function showOverlay(icon, title, text) {
+  document.getElementById('ov-icon').textContent  = icon;
+  document.getElementById('ov-title').textContent = title;
+  document.getElementById('ov-text').innerHTML    = text;
+  document.getElementById('overlay').classList.add('show');
+}
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ════════════════════════════════════════════════════
+//  TRACKING → GOOGLE SHEETS
+// ════════════════════════════════════════════════════
+function track(event, extra = {}, cb) {
+  const payload = {
+    ts:      new Date().toISOString(),
+    event,
+    qrId:    CONFIG.qrId,
+    restId:  CONFIG.restId,
+    rest:    CONFIG.name,
+    table:   CONFIG.tableNum,
+    ...extra
+  };
+  console.log('📊 TRACK:', payload);
+  if (CONFIG.trackingWebhook && CONFIG.trackingWebhook !== 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+    fetch(CONFIG.trackingWebhook + '?d=' + encodeURIComponent(JSON.stringify(payload)), {
+      method:'GET', mode:'no-cors'
+    }).finally(() => cb && cb());
+  } else {
+    setTimeout(() => cb && cb(), 500);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+<!-- ══════════════════════════════════════════════════
+  GOOGLE APPS SCRIPT – vlož na script.google.com
+  ══════════════════════════════════════════════════
+  function doGet(e) {
+    try {
+      const data = JSON.parse(decodeURIComponent(e.parameter.d || '{}'));
+      const ss = SpreadsheetApp.openById('TVOJ_SHEET_ID');
+      let sheet = ss.getSheetByName('TRACKING');
+      if (!sheet) {
+        sheet = ss.insertSheet('TRACKING');
+        sheet.appendRow(['Čas','Udalosť','QR ID','Rest. ID','Reštaurácia','Stôl','Extra']);
+        sheet.getRange(1,1,1,7).setFontWeight('bold');
+        sheet.setFrozenRows(1);
+      }
+      sheet.appendRow([
+        data.ts, data.event, data.qrId,
+        data.restId, data.rest, data.table,
+        JSON.stringify(data)
+      ]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ok:true}))
+        .setMimeType(ContentService.MimeType.JSON);
+    } catch(err) {
+      return ContentService.createTextOutput(JSON.stringify({error:err.message}))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+══════════════════════════════════════════════════ -->
+</body>
+</html>
